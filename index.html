@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leandro & Mijail Joyería - Joyas Exclusivas en Ciego de Ávila</title>
+    <style>
+        /* Estilos generales - Mobile First */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #b8860b;
+            --secondary-color: #a67c0a;
+            --text-color: #333;
+            --light-text: #666;
+            --background: #f9f9f9;
+            --white: #fff;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background-color: var(--background);
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header y navegación */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 10px 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-left: 8px;
+        }
+        
+        .logo i {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+        
+        nav {
+            position: relative;
+        }
+        
+        nav ul {
+            display: none;
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background-color: var(--white);
+            width: 200px;
+            box-shadow: var(--shadow);
+            border-radius: 5px;
+            padding: 10px 0;
+            z-index: 1001;
+        }
+        
+        nav ul.show {
+            display: block;
+        }
+        
+        nav ul li {
+            list-style: none;
+            padding: 10px 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        nav ul li:last-child {
+            border-bottom: none;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+            display: block;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .mobile-menu {
+            display: block;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+        
+        /* Hero section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 60px;
+            padding: 0 20px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        
+        .hero p {
+            font-size: 1rem;
+            margin-bottom: 25px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        /* Secciones */
+        section {
+            padding: 50px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title h2 {
+            font-size: 1.8rem;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--light-text);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 0.95rem;
+        }
+        
+        /* Sobre nosotros */
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .about-text {
+            order: 2;
+        }
+        
+        .about-image {
+            order: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .about-text p {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        /* Productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        
+        .product-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 8px;
+            color: var(--text-color);
+            font-size: 1.2rem;
+        }
+        
+        .product-info p {
+            color: var(--light-text);
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+        
+        .price {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        
+        /* Servicios */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        
+        .service-card {
+            background-color: var(--white);
+            padding: 25px 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .service-card p {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+        
+        /* Suscripción */
+        .subscription {
+            background-color: #f5f5f5;
+            padding: 50px 0;
+            text-align: center;
+        }
+        
+        .subscription-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        /* Comentarios */
+        .comments-section {
+            background-color: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+        
+        .comment-form {
+            margin-bottom: 25px;
+        }
+        
+        .comment {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .comment-author {
+            font-weight: bold;
+            color: var(--text-color);
+        }
+        
+        .comment-date {
+            color: #888;
+            font-size: 0.8rem;
+        }
+        
+        .comment-text {
+            color: #555;
+            font-size: 0.9rem;
+        }
+        
+        .login-prompt {
+            text-align: center;
+            padding: 15px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        /* Contacto */
+        .contact-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        
+        .contact-info {
+            order: 2;
+        }
+        
+        .contact-form {
+            order: 1;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 20px;
+            color: var(--text-color);
+            font-size: 1.5rem;
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .contact-detail i {
+            margin-right: 15px;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+        
+        .contact-detail p {
+            font-size: 0.95rem;
+        }
+        
+        textarea.form-control {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        .map {
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .map iframe {
+            width: 100%;
+            height: 250px;
+            border: 0;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background-color: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #888;
+        }
+        
+        .modal-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .modal-tab {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-size: 0.95rem;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .modal-tab.active {
+            border-bottom: 3px solid var(--primary-color);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .user-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .user-name {
+            display: none;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: var(--white);
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column {
+            flex: 1;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+        }
+        
+        .footer-column p {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            background-color: #444;
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.85rem;
+        }
+        
+        /* Media Queries para tablets */
+        @media (min-width: 768px) {
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+            
+            .hero {
+                height: 80vh;
+                margin-top: 70px;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .about-content {
+                flex-direction: row;
+                align-items: center;
+                gap: 40px;
+            }
+            
+            .about-text {
+                order: 1;
+                flex: 1;
+            }
+            
+            .about-image {
+                order: 2;
+                flex: 1;
+            }
+            
+            .contact-content {
+                flex-direction: row;
+                gap: 40px;
+            }
+            
+            .contact-info {
+                order: 1;
+                flex: 1;
+            }
+            
+            .contact-form {
+                order: 2;
+                flex: 1;
+            }
+            
+            .footer-content {
+                flex-direction: row;
+                gap: 30px;
+            }
+            
+            .user-name {
+                display: inline;
+                font-size: 0.9rem;
+            }
+            
+            .comment-header {
+                flex-direction: row;
+            }
+        }
+        
+        /* Media Queries para desktop */
+        @media (min-width: 992px) {
+            .mobile-menu {
+                display: none;
+            }
+            
+            nav ul {
+                display: flex;
+                position: static;
+                background-color: transparent;
+                width: auto;
+                box-shadow: none;
+                border-radius: 0;
+                padding: 0;
+            }
+            
+            nav ul li {
+                padding: 0;
+                margin-left: 25px;
+                border-bottom: none;
+            }
+            
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero {
+                height: 100vh;
+            }
+            
+            .hero h2 {
+                font-size: 3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .user-name {
+                font-size: 1rem;
+            }
+        }
+        
+        /* Ajustes para pantallas muy pequeñas */
+        @media (max-width: 360px) {
+            .logo h1 {
+                font-size: 1rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .hero p {
+                font-size: 0.9rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.5rem;
+            }
+            
+            .modal-content {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-gem"></i>
+                <h1>Leandro & Mijail Joyería</h1>
+            </div>
+            <nav>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#comentarios">Comentarios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="user-status">
+                <div class="user-avatar" id="userAvatar">?</div>
+                <span class="user-name" id="userName">Invitado</span>
+                <button id="loginBtn" class="btn" style="padding: 8px 15px; font-size: 0.9rem;">Iniciar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container hero-content">
+            <h2>Joyería Exclusiva en Ciego de Ávila</h2>
+            <p>Descubra nuestra exquisita colección de joyas artesanales, creadas con los más altos estándares de calidad y diseño.</p>
+            <a href="#productos" class="btn">Ver Colección</a>
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section id="nosotros">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sobre Nosotros</h2>
+                <p>Con más de 20 años de experiencia, Leandro & Mijail Joyería se ha consolidado como referente en el mundo de la joyería en Ciego de Ávila.</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Nuestra Historia</h3>
+                    <p>Fundada en 2003, Leandro & Mijail Joyería nació del sueño de dos amigos apasionados por el arte de la orfebrería. Desde entonces, hemos creado piezas únicas que capturan momentos especiales en la vida de nuestros clientes.</p>
+                    <p>Nos especializamos en diseños personalizados, reparación de joyas y asesoramiento experto para ayudarle a encontrar la pieza perfecta para cada ocasión.</p>
+                    <p>Nuestro compromiso es ofrecer calidad excepcional, servicio personalizado y precios justos, manteniendo siempre la tradición artesanal que nos caracteriza.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Interior de nuestra joyería">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section id="productos" style="background-color: #f5f5f5;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Productos</h2>
+                <p>Descubra nuestra exclusiva colección de joyas, desde anillos de compromiso hasta piezas únicas de diseño.</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Anillo de compromiso">
+                    </div>
+                    <div class="product-info">
+                        <h3>Anillo de Compromiso Diamante</h3>
+                        <p>Anillo de compromiso con diamante central de 1 quilate en montura de oro blanco 18k.</p>
+                        <p class="price">$1,250.00</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Collar de perlas">
+                    </div>
+                    <div class="product-info">
+                        <h3>Collar de Perlas Naturales</h3>
+                        <p>Elegante collar de perlas naturales del mar del sur con cierre de oro amarillo 14k.</p>
+                        <p class="price">$850.00</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Pulsera de eslabones">
+                    </div>
+                    <div class="product-info">
+                        <h3>Pulsera de Eslabones Dorados</h3>
+                        <p>Pulsera de eslabones en oro amarillo 18k con cierre de seguridad y dije personalizable.</p>
+                        <p class="price">$650.00</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Aretes de diamantes">
+                    </div>
+                    <div class="product-info">
+                        <h3>Aretes de Diamantes</h3>
+                        <p>Aretes colgantes con diamantes talla brillante en montura de platino.</p>
+                        <p class="price">$950.00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Servicios</h2>
+                <p>Ofrecemos una amplia gama de servicios para satisfacer todas sus necesidades en joyería.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <h3>Diseño Personalizado</h3>
+                    <p>Creación de joyas únicas según sus especificaciones y preferencias.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Reparación y Restauración</h3>
+                    <p>Reparamos y restauramos sus joyas para devolverles su esplendor original.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Engastado de Piedras</h3>
+                    <p>Servicio profesional de engastado para sus piedras preciosas.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Certificación y Valoración</h3>
+                    <p>Certificación y valoración profesional de sus joyas y piedras preciosas.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <h3>Limpieza y Mantenimiento</h3>
+                    <p>Servicio profesional de limpieza y mantenimiento para mantener sus joyas impecables.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3>Cambios y Ajustes</h3>
+                    <p>Realizamos cambios y ajustes para que sus joyas se adapten perfectamente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Suscripción -->
+    <section class="subscription" id="suscripcion">
+        <div class="container">
+            <div class="section-title">
+                <h2>Suscríbase a Nuestro Boletín</h2>
+                <p>Reciba las últimas novedades, ofertas exclusivas y consejos para el cuidado de sus joyas.</p>
+            </div>
+            <form class="subscription-form" id="subscriptionForm">
+                <div class="form-group">
+                    <input type="email" id="subEmail" class="form-control" placeholder="Su correo electrónico" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="subName" class="form-control" placeholder="Su nombre completo" required>
+                </div>
+                <button type="submit" class="btn">Suscribirse</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Comentarios -->
+    <section id="comentarios">
+        <div class="container">
+            <div class="section-title">
+                <h2>Comentarios de Nuestros Clientes</h2>
+                <p>Comparta su experiencia con otros amantes de las joyas (solo usuarios registrados).</p>
+            </div>
+            <div class="comments-section">
+                <div id="loginPrompt" class="login-prompt">
+                    <p>Para dejar un comentario, por favor <a href="#" id="promptLogin">inicie sesión</a> o <a href="#" id="promptRegister">regístrese</a>.</p>
+                </div>
+                <form class="comment-form" id="commentForm" style="display: none;">
+                    <div class="form-group">
+                        <textarea id="commentText" class="form-control" placeholder="Escriba su comentario aquí..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Publicar Comentario</button>
+                </form>
+                <div id="commentsList">
+                    <!-- Los comentarios se cargarán aquí dinámicamente -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contáctenos</h2>
+                <p>Estamos aquí para ayudarle. Visítenos en nuestra joyería o póngase en contacto con nosotros.</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Información de Contacto</h3>
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>Calle Marcial Gómez, no.15, entre Independencia y Joaquín de Agüero, Ciego de Ávila, Cuba</p>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-phone"></i>
+                            <p>+53 33 123456</p>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-envelope"></i>
+                            <p>info@leandromijailjoyeria.cu</p>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-clock"></i>
+                            <p>Lunes a Sábado: 9:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3732.368882667873!2d-78.7652676845909!3d21.84899978559314!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88e5a3f6b7b5b5b5%3A0x5b5b5b5b5b5b5b5b!2sCiego%20de%20%C3%81vila%2C%20Cuba!5e0!3m2!1ses!2sus!4v1620000000000!5m2!1ses!2sus" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Envíenos un Mensaje</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nombre</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Teléfono</label>
+                            <input type="tel" id="phone" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensaje</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Login/Registro -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div class="modal-tabs">
+                <div class="modal-tab active" data-tab="login">Iniciar Sesión</div>
+                <div class="modal-tab" data-tab="register">Registrarse</div>
+            </div>
+            
+            <div class="tab-content active" id="loginTab">
+                <h3>Iniciar Sesión</h3>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <input type="email" id="loginEmail" class="form-control" placeholder="Correo electrónico" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Contraseña" required>
+                    </div>
+                    <button type="submit" class="btn">Iniciar Sesión</button>
+                </form>
+            </div>
+            
+            <div class="tab-content" id="registerTab">
+                <h3>Crear Cuenta</h3>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <input type="text" id="registerName" class="form-control" placeholder="Nombre completo" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="registerEmail" class="form-control" placeholder="Correo electrónico" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="registerPassword" class="form-control" placeholder="Contraseña" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="registerConfirmPassword" class="form-control" placeholder="Confirmar contraseña" required>
+                    </div>
+                    <button type="submit" class="btn">Registrarse</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Leandro & Mijail Joyería</h3>
+                    <p>Su joyería de confianza en Ciego de Ávila, ofreciendo las mejores piezas y servicios desde 2003.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#nosotros">Sobre Nosotros</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#comentarios">Comentarios</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Servicios</h3>
+                    <ul>
+                        <li><a href="#">Diseño Personalizado</a></li>
+                        <li><a href="#">Reparación de Joyas</a></li>
+                        <li><a href="#">Engastado de Piedras</a></li>
+                        <li><a href="#">Certificación</a></li>
+                        <li><a href="#">Limpieza y Mantenimiento</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Calle Marcial Gómez, no.15</li>
+                        <li><i class="fas fa-phone"></i> +53 33 123456</li>
+                        <li><i class="fas fa-envelope"></i> info@leandromijailjoyeria.cu</li>
+                        <li><i class="fas fa-clock"></i> Lunes a Sábado: 9AM - 6PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Leandro & Mijail Joyería. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Datos de ejemplo para usuarios y comentarios
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        let comments = JSON.parse(localStorage.getItem('comments')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+
+        // Inicializar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUserStatus();
+            loadComments();
+            
+            // Menú móvil
+            document.querySelector('.mobile-menu').addEventListener('click', function() {
+                document.querySelector('nav ul').classList.toggle('show');
+            });
+
+            // Cerrar menú al hacer clic en un enlace
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', function() {
+                    document.querySelector('nav ul').classList.remove('show');
+                });
+            });
+
+            // Smooth scroll para enlaces de navegación
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Modal de autenticación
+            document.getElementById('loginBtn').addEventListener('click', function() {
+                document.getElementById('authModal').style.display = 'flex';
+            });
+
+            document.getElementById('closeModal').addEventListener('click', function() {
+                document.getElementById('authModal').style.display = 'none';
+            });
+
+            document.getElementById('promptLogin').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('authModal').style.display = 'flex';
+                switchTab('login');
+            });
+
+            document.getElementById('promptRegister').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('authModal').style.display = 'flex';
+                switchTab('register');
+            });
+
+            // Cambio de pestañas en el modal
+            document.querySelectorAll('.modal-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    switchTab(tabName);
+                });
+            });
+
+            // Formulario de login
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                const user = users.find(u => u.email === email && u.password === password);
+                
+                if (user) {
+                    currentUser = user;
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    updateUserStatus();
+                    document.getElementById('authModal').style.display = 'none';
+                    document.getElementById('loginForm').reset();
+                    alert('¡Bienvenido de nuevo, ' + user.name + '!');
+                } else {
+                    alert('Correo electrónico o contraseña incorrectos.');
+                }
+            });
+
+            // Formulario de registro
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('registerName').value;
+                const email = document.getElementById('registerEmail').value;
+                const password = document.getElementById('registerPassword').value;
+                const confirmPassword = document.getElementById('registerConfirmPassword').value;
+                
+                if (password !== confirmPassword) {
+                    alert('Las contraseñas no coinciden.');
+                    return;
+                }
+                
+                if (users.find(u => u.email === email)) {
+                    alert('Ya existe una cuenta con este correo electrónico.');
+                    return;
+                }
+                
+                const newUser = {
+                    id: Date.now(),
+                    name: name,
+                    email: email,
+                    password: password,
+                    subscribed: false
+                };
+                
+                users.push(newUser);
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                currentUser = newUser;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                updateUserStatus();
+                document.getElementById('authModal').style.display = 'none';
+                document.getElementById('registerForm').reset();
+                alert('¡Cuenta creada con éxito! Bienvenido, ' + name + '.');
+            });
+
+            // Formulario de comentarios
+            document.getElementById('commentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (!currentUser) {
+                    alert('Debe iniciar sesión para comentar.');
+                    return;
+                }
+                
+                const commentText = document.getElementById('commentText').value;
+                const newComment = {
+                    id: Date.now(),
+                    userId: currentUser.id,
+                    userName: currentUser.name,
+                    text: commentText,
+                    date: new Date().toLocaleDateString('es-ES')
+                };
+                
+                comments.push(newComment);
+                localStorage.setItem('comments', JSON.stringify(comments));
+                
+                loadComments();
+                document.getElementById('commentText').value = '';
+                alert('¡Comentario publicado con éxito!');
+            });
+
+            // Formulario de suscripción
+            document.getElementById('subscriptionForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('subEmail').value;
+                const name = document.getElementById('subName').value;
+                
+                // Si el usuario está logueado, actualizar su estado de suscripción
+                if (currentUser) {
+                    currentUser.subscribed = true;
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    
+                    // Actualizar en la lista de usuarios
+                    const userIndex = users.findIndex(u => u.id === currentUser.id);
+                    if (userIndex !== -1) {
+                        users[userIndex].subscribed = true;
+                        localStorage.setItem('users', JSON.stringify(users));
+                    }
+                }
+                
+                alert('¡Gracias por suscribirse, ' + name + '! Recibirá nuestras novedades en ' + email);
+                document.getElementById('subscriptionForm').reset();
+            });
+
+            // Formulario de contacto
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Gracias por su mensaje. Nos pondremos en contacto con usted pronto.');
+                this.reset();
+            });
+        });
+
+        // Funciones auxiliares
+        function switchTab(tabName) {
+            document.querySelectorAll('.modal-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            document.querySelector(`.modal-tab[data-tab="${tabName}"]`).classList.add('active');
+            document.getElementById(`${tabName}Tab`).classList.add('active');
+        }
+
+        function updateUserStatus() {
+            const userNameElement = document.getElementById('userName');
+            const userAvatarElement = document.getElementById('userAvatar');
+            const loginBtn = document.getElementById('loginBtn');
+            const commentForm = document.getElementById('commentForm');
+            const loginPrompt = document.getElementById('loginPrompt');
+            
+            if (currentUser) {
+                userNameElement.textContent = currentUser.name;
+                userAvatarElement.textContent = currentUser.name.charAt(0).toUpperCase();
+                loginBtn.textContent = 'Cerrar Sesión';
+                loginBtn.onclick = logout;
+                
+                // Mostrar formulario de comentarios para usuarios registrados
+                commentForm.style.display = 'block';
+                loginPrompt.style.display = 'none';
+            } else {
+                userNameElement.textContent = 'Invitado';
+                userAvatarElement.textContent = '?';
+                loginBtn.textContent = 'Iniciar Sesión';
+                loginBtn.onclick = function() {
+                    document.getElementById('authModal').style.display = 'flex';
+                };
+                
+                // Ocultar formulario de comentarios para usuarios no registrados
+                commentForm.style.display = 'none';
+                loginPrompt.style.display = 'block';
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateUserStatus();
+            alert('Ha cerrado sesión correctamente.');
+        }
+
+        function loadComments() {
+            const commentsList = document.getElementById('commentsList');
+            commentsList.innerHTML = '';
+            
+            if (comments.length === 0) {
+                commentsList.innerHTML = '<p class="no-comments">Aún no hay comentarios. ¡Sé el primero en comentar!</p>';
+                return;
+            }
+            
+            // Ordenar comentarios por fecha (más recientes primero)
+            const sortedComments = [...comments].sort((a, b) => b.id - a.id);
+            
+            sortedComments.forEach(comment => {
+                const commentElement = document.createElement('div');
+                commentElement.className = 'comment';
+                commentElement.innerHTML = `
+                    <div class="comment-header">
+                        <div class="comment-author">${comment.userName}</div>
+                        <div class="comment-date">${comment.date}</div>
+                    </div>
+                    <div class="comment-text">${comment.text}</div>
+                `;
+                commentsList.appendChild(commentElement);
+            });
+        }
+    </script>
+</body>
+</html>
